@@ -1,0 +1,65 @@
+{
+  "last_updated": "2026-05-21T07:00:00Z",
+  "rates": {
+    "sbi": {
+      "home": 9.4,
+      "car": 9.7,
+      "personal": 11.5,
+      "education": 9.9
+    },
+    "hdfc": {
+      "home": 9.5,
+      "car": 9.8,
+      "personal": 10.9,
+      "education": 9.75
+    },
+    "icici": {
+      "home": 9.55,
+      "car": 10.0,
+      "personal": 11.0,
+      "education": 10.0
+    },
+    "axis": {
+      "home": 9.6,
+      "car": 9.85,
+      "personal": 11.25,
+      "education": 10.25
+    },
+    "pnb": {
+      "home": 9.45,
+      "car": 9.9,
+      "personal": 12.0,
+      "education": 9.8
+    },
+    "bob": {
+      "home": 9.5,
+      "car": 9.75,
+      "personal": 11.8,
+      "education": 9.85
+    },
+    "kotak": {
+      "home": 9.65,
+      "car": 9.9,
+      "personal": 10.99,
+      "education": 10.5
+    },
+    "canara": {
+      "home": 9.4,
+      "car": 9.8,
+      "personal": 11.7,
+      "education": 9.7
+    },
+    "union": {
+      "home": 9.5,
+      "car": 9.85,
+      "personal": 11.9,
+      "education": 9.9
+    },
+    "idbi": {
+      "home": 9.55,
+      "car": 10.1,
+      "personal": 12.2,
+      "education": 10.1
+    }
+  }
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>SBI Home Loan EMI Calculator - Live Rates</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f1f5f9;color:#0f172a}
+.container{max-width:420px;margin:0 auto;background:#f1f5f9;min-height:100vh}
+header{background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:white;padding:18px 16px 60px;position:relative}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.bank-select,.loan-select{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:white;padding:6px 10px;border-radius:8px;font-size:13px;backdrop-filter:blur(10px)}
+.bank-select option,.loan-select option{color:#000}
+h1{font-size:20px;font-weight:700;margin-bottom:4px}
+.subtitle{font-size:12px;opacity:0.9}
+.live-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.18);padding:5px 12px;border-radius:20px;font-size:11px;margin-top:8px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2)}
+.live-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.main-card{background:white;margin:-40px 12px 16px;border-radius:24px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,0.08)}
+.emi-display{text-align:center;padding:16px 0;border-bottom:1px solid #f1f5f9}
+.emi-label{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.emi-value{font-size:38px;font-weight:800;color:#0f172a;line-height:1}
+.emi-value span{font-size:22px;margin-right:2px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 0}
+.summary-item{text-align:center}
+.summary-label{font-size:11px;color:#94a3b8;margin-bottom:4px}
+.summary-value{font-size:15px;font-weight:700;color:#0f172a}
+.action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{padding:12px;border-radius:12px;font-size:14px;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s}
+.btn-whatsapp{background:#25D366;color:white}
+.btn-pdf{background:white;color:#2563eb;border:1.5px solid #2563eb}
+.btn:active{transform:scale(0.97)}
+.slider-section{padding:18px 0}
+.slider-item{margin-bottom:22px}
+.slider-header{display:flex;justify-content:space-between;margin-bottom:10px}
+.slider-label{font-size:14px;font-weight:600;color:#334155;display:flex;align-items:center;gap:6px}
+.slider-value{font-size:14px;font-weight:700;color:#2563eb;background:#eff6ff;padding:4px 10px;border-radius:8px}
+input[type="range"]{width:100%;height:6px;border-radius:3px;background:#e2e8f0;outline:none;-webkit-appearance:none}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:white;border:3px solid #2563eb;box-shadow:0 2px 6px rgba(37,99,235,0.3);cursor:pointer}
+.slider-limits{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:#94a3b8}
+.ad-slot{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:16px;padding:28px;text-align:center;margin:14px 12px;color:#94a3b8;font-size:13px;font-weight:500}
+.accordion{background:white;margin:0 12px 12px;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.accordion-header{padding:16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+.accordion-title{font-size:15px;font-weight:600;color:#0f172a;display:flex;align-items:center;gap:8px}
+.accordion-icon{width:24px;height:24px;border-radius:8px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:12px;transition:transform 0.3s}
+.accordion.active .accordion-icon{transform:rotate(180deg)}
+.accordion-content{max-height:0;overflow:hidden;transition:max-height 0.3s ease}
+.accordion.active .accordion-content{max-height:2000px}
+.accordion-body{padding:0 16px 16px}
+.schedule-table{width:100%;font-size:12px;border-collapse:collapse}
+.schedule-table th{background:#f8fafc;padding:8px 6px;text-align:left;font-weight:600;color:#475569;border-bottom:1px solid #e2e8f0}
+.schedule-table td{padding:8px 6px;border-bottom:1px solid #f1f5f9;color:#334155}
+footer{text-align:center;padding:24px 12px;color:#94a3b8;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<header id="header">
+<div class="header-top">
+<select class="bank-select" id="bankSelect"></select>
+<select class="loan-select" id="loanSelect">
+<option value="home">Home Loan</option><option value="car">Car Loan</option><option value="personal">Personal Loan</option><option value="education">Education Loan</option>
+</select>
+</div>
+<h1 id="mainTitle">SBI Home Loan EMI Calculator</h1>
+<div class="subtitle">Instant • Accurate • Free</div>
+<div class="live-badge" id="liveBadge"><span class="live-dot"></span><span id="liveText">Live Rates • Loading...</span></div>
+</header>
+
+<div class="main-card">
+<div class="emi-display">
+<div class="emi-label">Monthly EMI</div>
+<div class="emi-value"><span>₹</span><span id="emiValue">0</span></div>
+</div>
+<div class="summary-grid">
+<div class="summary-item"><div class="summary-label">Principal</div><div class="summary-value" id="principalValue">₹0</div></div>
+<div class="summary-item"><div class="summary-label">Interest</div><div class="summary-value" id="interestValue">₹0</div></div>
+<div class="summary-item"><div class="summary-label">Total</div><div class="summary-value" id="totalValue">₹0</div></div>
+</div>
+<div class="action-buttons">
+<button class="btn btn-whatsapp" id="shareBtn">Share</button>
+<button class="btn btn-pdf" id="pdfBtn">Download PDF</button>
+</div>
+<div class="slider-section">
+<div class="slider-item">
+<div class="slider-header"><div class="slider-label">💰 Loan Amount</div><div class="slider-value" id="amountDisplay">₹25,00,000</div></div>
+<input type="range" id="amountSlider" min="100000" max="20000000" value="2500000" step="50000">
+<div class="slider-limits"><span>₹1L</span><span>₹2Cr</span></div>
+</div>
+<div class="slider-item">
+<div class="slider-header"><div class="slider-label">📈 Interest Rate</div><div class="slider-value" id="rateDisplay">9.5%</div></div>
+<input type="range" id="rateSlider" min="5" max="20" value="9.5" step="0.1">
+<div class="slider-limits"><span>5%</span><span>20%</span></div>
+</div>
+<div class="slider-item">
+<div class="slider-header"><div class="slider-label">📅 Loan Tenure</div><div class="slider-value" id="tenureDisplay">20 yrs</div></div>
+<input type="range" id="tenureSlider" min="1" max="30" value="20" step="1">
+<div class="slider-limits"><span>1 yr</span><span>30 yrs</span></div>
+</div>
+</div>
+</div>
+
+<div class="ad-slot">AD SLOT 1 – 320x100</div>
+<div class="accordion active"><div class="accordion-header" onclick="this.parentElement.classList.toggle('active')"><div class="accordion-title">📊 Amortization</div><div class="accordion-icon">▼</div></div><div class="accordion-content" style="max-height:2000px"><div class="accordion-body">Full schedule available in Pro version</div></div></div>
+<footer>Created by Jitendra Kushwaha • <span id="updateTime"></span></footer>
+</div>
+<script>
+const banks={sbi:{name:'SBI',color:'#2563eb'},hdfc:{name:'HDFC Bank',color:'#004C8F'},icici:{name:'ICICI Bank',color:'#F37021'},axis:{name:'Axis Bank',color:'#97144D'},pnb:{name:'PNB',color:'#A52A2A'},bob:{name:'Bank of Baroda',color:'#F15A29'},kotak:{name:'Kotak Mahindra',color:'#ED1C24'},canara:{name:'Canara Bank',color:'#0091DA'},union:{name:'Union Bank',color:'#E30613'},idbi:{name:'IDBI Bank',color:'#006A4E'}};
+const loans={home:'Home Loan',car:'Car Loan',personal:'Personal Loan',education:'Education Loan'};
+let principal=2500000,rate=9.5,tenure=20,ratesData=null;
+
+// populate banks
+const bankSelect=document.getElementById('bankSelect');
+Object.keys(banks).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=banks[k].name;bankSelect.appendChild(o)});
+
+function formatIndian(num){return new Intl.NumberFormat('en-IN').format(Math.round(num))}
+function updateCalculations(){
+const r=rate/12/100,n=tenure*12;
+const emi=principal*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+const total=emi*n,interest=total-principal;
+document.getElementById('emiValue').textContent=formatIndian(emi);
+document.getElementById('principalValue').textContent='₹'+(principal/100000).toFixed(1)+'L';
+document.getElementById('interestValue').textContent='₹'+(interest/100000).toFixed(1)+'L';
+document.getElementById('totalValue').textContent='₹'+(total/100000).toFixed(1)+'L';
+}
+function loadRates(){
+fetch('data/rates.json').then(r=>r.json()).then(data=>{
+ ratesData=data;
+ const updated=new Date(data.last_updated);
+ const now=new Date();
+ const diffDays=Math.floor((now-updated)/(1000*60*60*24));
+ let text='Live Rates • ';
+ if(diffDays===0) text+='Updated Today';
+ else if(diffDays===1) text+='Updated Yesterday';
+ else text+=`Updated ${updated.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`;
+ document.getElementById('liveText').textContent=text;
+ document.getElementById('updateTime').textContent=text;
+ applyBankRate();
+}).catch(()=>{document.getElementById('liveText').textContent='Live Rates • Offline Mode'});
+}
+function applyBankRate(){
+ const bank=bankSelect.value; const loan=document.getElementById('loanSelect').value;
+ if(ratesData && ratesData.rates[bank] && ratesData.rates[bank][loan]){
+   rate=ratesData.rates[bank][loan];
+   document.getElementById('rateSlider').value=rate;
+   document.getElementById('rateDisplay').textContent=rate+'%';
+   updateCalculations();
+ }
+ const b=banks[bank]; document.getElementById('mainTitle').textContent=`${b.name} ${loans[loan]} EMI Calculator`;
+ document.getElementById('header').style.background=`linear-gradient(135deg,${b.color} 0%,${b.color}dd 100%)`;
+}
+bankSelect.addEventListener('change',applyBankRate);
+document.getElementById('loanSelect').addEventListener('change',applyBankRate);
+document.getElementById('amountSlider').addEventListener('input',e=>{principal=+e.target.value;document.getElementById('amountDisplay').textContent='₹'+formatIndian(principal);updateCalculations()});
+document.getElementById('rateSlider').addEventListener('input',e=>{rate=+e.target.value;document.getElementById('rateDisplay').textContent=rate+'%';updateCalculations()});
+document.getElementById('tenureSlider').addEventListener('input',e=>{tenure=+e.target.value;document.getElementById('tenureDisplay').textContent=tenure+' yrs';updateCalculations()});
+document.getElementById('shareBtn').onclick=()=>{const t=`My ${banks[bankSelect.value].name} EMI is ₹${document.getElementById('emiValue').textContent} - calculate yours`;window.open('https://wa.me/?text='+encodeURIComponent(t))};
+document.getElementById('pdfBtn').onclick=()=>window.print();
+loadRates(); updateCalculations();
+</script>
+</body>
+</html>
